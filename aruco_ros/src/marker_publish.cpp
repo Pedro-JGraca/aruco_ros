@@ -254,6 +254,12 @@ public:
       for (auto& marker : markers_)
       {
           double size = marker_size_;
+          auto size_it = marker_sizes_by_id_.find(marker.id);
+          if (size_it != marker_sizes_by_id_.end())
+              size = size_it->second;
+          else if (!marker_sizes_by_id_.empty())
+              ROS_WARN_THROTTLE(5.0, "Marker %d has no entry in marker_sizes_by_id; using marker_size=%.3f",
+                                marker.id, marker_size_);
           if (camParam_.isValid() && size > 0)
               marker.calculateExtrinsics(size, camParam_, false);
       }
